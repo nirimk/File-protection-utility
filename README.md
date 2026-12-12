@@ -47,10 +47,10 @@ File protection utility/
 │   ├── plan.txt.sha256
 │   └── plan-changed.txt.enc
 │
-└── screenshots/
-    ├── screenshot.png
-    ├── screenshot-refused.png
-    └── screenshot-checks.png
+└── Screenshots/
+    ├── file locking and unlocking.png
+    ├── security test.png
+    └── test results.png
 ```
 
 ### Installation
@@ -65,7 +65,7 @@ python -m venv .venv
 
 4. Activate the virtual environment.
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\activate
@@ -85,7 +85,7 @@ pip install -r requirements.txt
 python protect.py lock data/payroll.csv -p data/passphrase.txt
 ```
 
-**2. Unlock a file**
+**2. Unlock an encrypted file**
 
 ```bash
 python protect.py unlock data/payroll.csv.enc -o unlocked.csv -p data/passphrase.txt
@@ -118,41 +118,54 @@ python check.py
 ### Security
 
 - AES-256-GCM provides encryption and authentication.
-- PBKDF2-HMAC-SHA256 derives a 256-bit key from the password.
-- A random 16-byte salt and 12-byte nonce are generated for each file.
+- PBKDF2-HMAC-SHA256 derives a 256-bit encryption key from the password.
+- A random 16-byte salt and 12-byte nonce are generated for each encrypted file.
 - The encrypted file header is authenticated as associated data.
-- Modified files and incorrect passwords are rejected.
+- Modified encrypted files and incorrect passwords are rejected.
 - SHA-256 hashes are used to verify the original and unlocked files.
+- Atomic file writing helps prevent incomplete output files.
 
 ### Screenshots
 
-**1. File Lock and Unlock**
+**1. File Locking and Unlocking**
 
-![File lock and unlock screenshot](screenshots/screenshot.png)
+Shows the file being encrypted and decrypted successfully, including SHA-256 hash verification.
 
-**2. Incorrect Password and Modified File Refusal**
+![File locking and unlocking](Screenshots/file%20locking%20and%20unlocking.png)
 
-![Refused attempts screenshot](screenshots/screenshot-refused.png)
+**2. Security Test**
 
-**3. Project Test Results**
+Shows the utility rejecting modified encrypted files and incorrect passwords.
 
-![Project checks screenshot](screenshots/screenshot-checks.png)
+![Security test](Screenshots/security%20test.png)
+
+**3. Test Results**
+
+Shows the project test results.
+
+**Result: 16/16 checks passed.**
+
+![Test results](Screenshots/test%20results.png)
 
 ### Testing
 
 The project was tested using the provided `check.py` test script.
 
-**Result: 16/16 checks passed.**
+**Test Result: 16/16 checks passed successfully.**
+
+The testing verifies the file locking and unlocking process, encryption security, incorrect password handling, modified file detection, and other required functionalities.
 
 ### What I Learned
 
 - Basics of file encryption and decryption.
-- How AES-256-GCM works.
+- How AES-256-GCM encryption works.
 - Password-based key derivation using PBKDF2.
 - File integrity and authentication.
-- Handling incorrect passwords and modified files.
+- Handling incorrect passwords and modified encrypted files.
 - Working with Python command-line applications.
 
 ### Conclusion
 
 This project demonstrates how password-based encryption can be used to protect files from unauthorized access and detect unwanted modifications.
+
+The File Protection Utility successfully implements file encryption, decryption, integrity verification, and security checks using Python and modern cryptographic techniques.
